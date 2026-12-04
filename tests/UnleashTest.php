@@ -676,11 +676,12 @@ class UnleashTest extends TestCase
 
         $unleash = new Unleash($this->client, $cache, $config, $request);
 
-        try {
-            $unleash->isFeatureEnabled($featureName);
-        } catch (Exception $e) {
-            $this->assertNotEmpty($e);
-        }
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            'testStrategy does not implement base Strategy/DynamicStrategy.'
+        );
+
+        $unleash->isFeatureEnabled($featureName);
     }
 
     public function testIsFeatureDisabled()
